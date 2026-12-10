@@ -1,4 +1,4 @@
-Kudzai Musarandega Portfolio
+# Kudzai Musarandega Portfolio
 
 Adapted from Hugo Academic. 
 
