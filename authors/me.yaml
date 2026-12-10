@@ -1,0 +1,56 @@
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+name:
+  display: Kudzai Musarandega
+  given: Kudzai
+  family: Musarandega
+  alternate: ''
+  pronunciation: ''
+  pronouns: ''
+postnominals: []
+status:
+  icon: 🌍
+role: Quantum Hardware Engineering & Research
+bio: 'I''m an upcoming research engineer pursuing a career in quantum hardware control and physical AI. Beyond spintronic and optical devices, quantum-computing software and autonomous experimentation, I have vested interests in science and technology policy. Named #47 in the STEM Women Impact 50 by the Africa Quantum Consortium.'
+affiliations:
+- name: QuantrolOx
+  url: https://quantrolox.com/
+- name: WISER
+  url: https://www.thewiser.org
+links:
+- icon: brands/linkedin
+  url: https://www.linkedin.com/in/kudzai-musarandega-5156a521a/
+  label: Connect on LinkedIn
+interests:
+- Quantum devices and autonomous experimentation
+- Physical AI
+- Quantum algorithms for physical simulation
+- Science and technology policy
+- Building Africa's quantum capability
+education:
+- degree: BSc Engineering Physics (Electrical & Computer Engineering specialisation)
+  institution: The University of Arizona
+  year: '2024'
+skills:
+- name: Quantum & Computation
+  items:
+  - label: Python
+  - label: Qiskit / PennyLane
+  - label: Machine learning
+  - label: C++ and MATLAB
+- name: Devices & Experiment
+  items:
+  - label: TMR and MOKE testing
+  - label: XRD / XRR characterisation
+  - label: LabVIEW instrument automation
+  - label: Optical design, CAD and FEA
+  - label: Design of Experiments (Taguchi)
+- name: Policy & Communication
+  items:
+  - label: Policy research and briefs
+  - label: Curriculum writing
+  - label: Public speaking and pitching
+languages: []
+awards: []
+experience: []
