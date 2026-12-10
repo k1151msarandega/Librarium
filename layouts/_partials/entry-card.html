@@ -9,12 +9,12 @@
     {{ range .Params.people }}<p class="entry__people">{{ index . 0 }}{{ partial "links.html" (index . 1) }}</p>{{ end }}
     {{ with .Params.focus }}<p class="entry__focus">{{ . }}</p>{{ end }}
     {{ with .Params.links }}<p class="entry__links">{{ partial "links.html" . }}</p>{{ end }}
-    {{ if and (ne .Section "builds-hackathons") (or .RawContent .Params.skills .Params.relevant) }}
+    {{ if and (ne .Section "builds-hackathons") (or .RawContent .Params.skills) }}
     <details><summary>More</summary>
       <div class="more">
         {{ .Content }}
         {{ with .Params.skills }}<p class="skills">{{ . }}</p>{{ end }}
-        {{ with .Params.relevant }}<p class="rel"><strong>Relevant to</strong> {{ range $g,$t := . }}<span class="chip">{{ $g }}</span> {{ $t }} {{ end }}</p>{{ end }}
+        {{ with false }}<p class="rel"><strong>Relevant to</strong> {{ range $g,$t := . }}<span class="chip">{{ $g }}</span> {{ $t }} {{ end }}</p>{{ end }}
       </div>
     </details>
     {{ end }}

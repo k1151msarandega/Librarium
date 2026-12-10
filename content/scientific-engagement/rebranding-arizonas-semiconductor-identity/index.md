@@ -26,7 +26,7 @@
   },
   {
    "file": "m02.jpg",
-   "caption": "The audience at the forum."
+   "caption": "Joe Stockunas, President of SEMI Americas, at the forum."
   },
   {
    "file": "m03.jpg",
@@ -34,7 +34,7 @@
   },
   {
    "file": "m04.jpg",
-   "caption": "Another session at the forum."
+   "caption": "Arizona Governor Katie Hobbs at the forum."
   },
   {
    "file": "m05.jpg",

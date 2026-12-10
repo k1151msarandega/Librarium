@@ -7,6 +7,6 @@
 document.querySelectorAll('.car:not(.car--v)').forEach(function(c){var t=c.querySelector('.car__track'),n=c.querySelector('.car__count span');if(!t)return;
 function w(){return t.clientWidth}
 var p=c.querySelector('.car__prev'),x=c.querySelector('.car__next');
-if(p)p.onclick=function(){t.scrollBy({left:-w(),behavior:'smooth'})};if(x)x.onclick=function(){t.scrollBy({left:w(),behavior:'smooth'})};
+if(p)p.onclick=function(){if(t.scrollLeft<5)t.scrollTo({left:t.scrollWidth,behavior:'smooth'});else t.scrollBy({left:-w(),behavior:'smooth'})};if(x)x.onclick=function(){if(t.scrollLeft+w()>=t.scrollWidth-5)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:w(),behavior:'smooth'})};
 t.addEventListener('scroll',function(){if(n)n.textContent=Math.round(t.scrollLeft/w())+1});});
 </script>
