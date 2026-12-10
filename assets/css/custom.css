@@ -1,0 +1,7 @@
+/* Parallax band */
+.parallax-band{position:relative;min-height:70vh;background-size:cover;background-attachment:fixed;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;margin:3rem 0}
+.parallax-band__veil{width:100%;min-height:70vh;display:flex;align-items:center;justify-content:center;padding:4rem 1.5rem;background:linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+.parallax-band__quote{max-width:42rem;text-align:center;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.parallax-band__quote blockquote{font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.3;font-weight:500;font-style:italic;margin:0}
+.parallax-band__quote figcaption{margin-top:1.25rem;font-size:1rem;letter-spacing:.04em;opacity:.9}
+@media (max-width:768px),(prefers-reduced-motion:reduce){.parallax-band{background-attachment:scroll;min-height:50vh}.parallax-band__veil{min-height:50vh}}

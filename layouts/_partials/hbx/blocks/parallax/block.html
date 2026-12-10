@@ -1,0 +1,16 @@
+{{/* Local block: parallax band with a quote. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $image := "" }}
+{{ with index $content "image" }}{{ with resources.Get . }}{{ $image = (.Resize "2000x q75").RelPermalink }}{{ end }}{{ end }}
+{{ $position := index $content "position" | default "center 80%" }}
+<section class="parallax-band" style="{{ if $image }}background-image:url({{ $image }});{{ end }}background-position:{{ $position }};" role="img" aria-label="{{ index $content "alt" }}">
+  <div class="parallax-band__veil">
+    <figure class="parallax-band__quote">
+      {{ with index $content "quote" }}<blockquote>{{ . | markdownify }}</blockquote>{{ end }}
+      {{ with index $content "source" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+  </div>
+</section>

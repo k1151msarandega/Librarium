@@ -1,0 +1,27 @@
+{{/* Entry view: one role, project or story, with org, role, advisor, skills and links. */}}
+{{ $item := .item }}
+{{ $summary := partial "functions/get_summary" $item | page.RenderString }}
+{{ $period := $item.Params.period | default (time.Format ":date_long" $item.Date) }}
+<article class="md:grid md:grid-cols-4 md:items-baseline">
+  <div class="md:col-span-3 group relative flex flex-col items-start">
+    <h2 class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+      <div class="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl"></div>
+      <a href="{{ $item.RelPermalink }}"><span class="absolute -inset-x-4 -inset-y-6 z-20 sm:-inset-x-6 sm:rounded-2xl"></span><span class="relative z-10">{{ $item.Title }}</span></a>
+    </h2>
+    {{ with $item.Params.org }}<p class="relative z-10 mt-1 text-sm font-medium text-primary-600 dark:text-primary-400">{{ . }}</p>{{ end }}
+    <time class="md:hidden relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500 pl-1">{{ $period }}</time>
+    {{ with $item.Params.role }}<p class="relative z-10 mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ . }}{{ with $item.Params.advisor }} &bull; {{ . }}{{ end }}</p>{{ else }}{{ with $item.Params.advisor }}<p class="relative z-10 mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ . }}</p>{{ end }}{{ end }}
+    {{ with $summary }}<p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">{{ . }}</p>{{ end }}
+    {{ with $item.Params.skills }}
+    <ul class="relative z-10 mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+      {{ range . }}<li class="before:content-['•'] before:mr-1.5 before:text-primary-500">{{ . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+    {{ with $item.Params.entry_links }}
+    <ul class="relative z-30 mt-3 flex flex-wrap gap-3 text-sm">
+      {{ range . }}<li><a class="text-primary-600 underline decoration-primary-300 underline-offset-2 hover:text-primary-700 dark:text-primary-400" href="{{ .url | safeURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a></li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+  <time class="mt-1 hidden md:block relative z-10 order-first mb-3 text-sm text-zinc-400 dark:text-zinc-500">{{ $period }}</time>
+</article>
