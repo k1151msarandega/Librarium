@@ -4,7 +4,7 @@ org: "The Washington Institute for STEM, Entrepreneurship and Research"
 date: 2025-09-01
 period: "Sep 2025"
 categories: [Award]
-tags: ["Computation"]
+tags: ["Computation", "Chapter 4"]
 featured: true
 summary: "Best Research Project Award for a PDE solver for computational fluid dynamics."
 ---

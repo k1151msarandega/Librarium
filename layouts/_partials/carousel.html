@@ -1,0 +1,19 @@
+{{ $p := .page }}{{ $n := len .media }}
+{{ if gt $n 0 }}
+<div class="car {{ if .vertical }}car--v{{ end }}" data-n="{{ $n }}">
+  <div class="car__track">
+  {{ range .media }}
+    {{ $r := $p.Resources.GetMatch .file }}
+    {{ if $r }}
+    <figure class="car__slide">
+      {{ if eq $r.MediaType.SubType "gif" }}<img src="{{ $r.RelPermalink }}" alt="{{ .caption | plainify }}" loading="lazy">
+      {{ else }}{{ $s := $r.Fit "1400x1000 q82" }}<img src="{{ $s.RelPermalink }}" alt="{{ .caption | plainify }}" loading="lazy">{{ end }}
+      <figcaption>{{ .caption | markdownify }}</figcaption>
+    </figure>
+    {{ end }}
+  {{ end }}
+  </div>
+  {{ if gt $n 1 }}<button class="car__b car__prev" aria-label="Previous">‹</button><button class="car__b car__next" aria-label="Next">›</button><div class="car__count"><span>1</span> / {{ $n }}</div>{{ end }}
+</div>
+{{ end }}
+{{ with .embeds }}<div class="embeds">{{ range . }}<div class="embed"><iframe src="{{ . }}" allowfullscreen loading="lazy"></iframe></div>{{ end }}</div>{{ end }}

@@ -1,0 +1,2 @@
+{{/* list of [text,url] pairs */}}
+{{ range $i,$l := . }}{{ if $i }}, {{ end }}{{ if index $l 1 }}<a href="{{ index $l 1 }}" target="_blank" rel="noopener">{{ index $l 0 }}</a>{{ else }}{{ index $l 0 }}{{ end }}{{ end }}

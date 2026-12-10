@@ -1,0 +1,24 @@
+main:
+  - name: Home
+    url: /
+    weight: 10
+  - name: Eruca
+    identifier: eruca
+    url: eruca/
+    weight: 20
+  - name: Research & Publications
+    parent: eruca
+    url: research-publications/
+    weight: 21
+  - name: Professional Experience
+    parent: eruca
+    url: professional-experience/
+    weight: 22
+  - name: Builds & Hackathons
+    parent: eruca
+    url: builds-hackathons/
+    weight: 23
+  - name: Scientific Engagement
+    parent: eruca
+    url: scientific-engagement/
+    weight: 24
