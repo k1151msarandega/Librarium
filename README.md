@@ -1,3 +1,4 @@
-# Portfolio
+Kudzai Musarandega Portfolio
 
-Hugo site. Build: `npm install && hugo --gc --minify`.
+Adapted from Hugo Academic. 
+Build: `npm install && hugo --gc --minify`.
