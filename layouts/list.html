@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ if eq .Params.layoutkind "tiles" }}
+<div class="tiles">
+  {{ range .Params.tiles }}<a class="tile" href="{{ .url | relURL }}">{{ $r := $.Resources.GetMatch .img }}{{ with $r }}<img src="{{ (.Fill "900x600 q80").RelPermalink }}" alt="">{{ end }}<span>{{ .title }}</span></a>{{ end }}
+</div>
+{{ else }}
+<div class="entries">
+  {{ range .Pages.ByWeight }}{{ partial "entry-card.html" . }}{{ end }}
+</div>
+{{ end }}
+{{ end }}
