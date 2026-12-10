@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="story">
+  <p><a href="{{ .Parent.RelPermalink }}">← Builds &amp; Hackathons</a></p>
+  {{ partial "carousel.html" (dict "page" . "media" (.Params.media | default slice) "vertical" .Params.vertical "embeds" .Params.embeds) }}
+  {{ with .Params.role }}<p class="entry__role">{{ . }}{{ with $.Params.period }} <span class="dot">•</span> {{ . }}{{ end }}</p>{{ end }}
+  {{ range .Params.awards }}<span class="award">{{ . }}</span> {{ end }}
+  {{ range .Params.people }}<p class="entry__people">{{ index . 0 }}{{ partial "links.html" (index . 1) }}</p>{{ end }}
+  <div class="more">{{ .Content }}</div>
+  {{ with .Params.links }}<p class="entry__links">{{ partial "links.html" . }}</p>{{ end }}
+</div>
+{{ end }}
